@@ -1,0 +1,15 @@
+name: VST3 Windows x64
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+      - run: cmake -B build -A x64 -DFELINO_TESTS=ON
+      - run: cmake --build build --config Release --parallel
+      - run: ./build/FelinoKontrolTests_artefacts/Release/FelinoKontrolTests.exe
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FELINO-KONTROL-VST3-Win64
+          path: build/FelinoKontrol_artefacts/Release/VST3/
+          if-no-files-found: error
